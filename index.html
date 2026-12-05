@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1f2d1c" />
+    <title>Millet Munchies | Millet cookies, baked at home</title>
+    <meta
+      name="description"
+      content="Home-baked millet cookies and biscuits. Ragi, jowar and whole wheat. Tiny bites, big nutrition."
+    />
+    <link rel="icon" href="./logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1f2d1c;
+        --leaf: #4f6b3a;
+        --ragi: #3a2112;
+        --gold: #c8a04a;
+        --oat: #f1e9d6;
+        --paper: #faf6ec;
+        --ink: #2a1a10;
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "DM Sans", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6.5rem;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.65;
+        font-size: 17px;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .wrap {
+        width: min(1080px, 92%);
+        margin-inline: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        line-height: 1.1;
+        font-weight: 600;
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin-bottom: 0.6rem;
+      }
+      section {
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+      }
+
+      /* header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(31, 45, 28, 0.94);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: var(--oat);
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+      }
+      nav a {
+        color: var(--oat);
+        text-decoration: none;
+        margin-left: 1.4rem;
+        font-size: 0.95rem;
+        opacity: 0.85;
+      }
+      nav a:hover {
+        opacity: 1;
+        color: var(--gold);
+      }
+
+      /* hero */
+      .hero {
+        color: var(--oat);
+        padding: clamp(3rem, 9vw, 7rem) 0;
+        background:
+          linear-gradient(
+            105deg,
+            rgba(31, 45, 28, 0.97) 35%,
+            rgba(31, 45, 28, 0.72)
+          ),
+          /* url(./hero.jpg) center/cover, */
+          var(--forest);
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 8.5vw, 6.2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        animation: rise 0.9s ease both;
+      }
+      .hero h1 span {
+        display: block;
+        color: var(--gold);
+      }
+      .hero p {
+        max-width: 30rem;
+        margin: 1.4rem 0 2rem;
+        font-size: 1.15rem;
+        opacity: 0.9;
+        animation: rise 0.9s 0.15s ease both;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        animation: rise 0.9s 0.3s ease both;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 44px;
+        padding: 0.85rem 1.6rem;
+        border-radius: 99px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.98rem;
+        border: 2px solid var(--gold);
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn.fill {
+        background: var(--gold);
+        color: var(--forest);
+      }
+      .btn.line {
+        color: var(--oat);
+      }
+      .seal {
+        width: min(320px, 70vw);
+        justify-self: center;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 8px rgba(200, 160, 74, 0.25),
+          0 30px 60px rgba(0, 0, 0, 0.4);
+        animation: rise 1s 0.2s ease both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* menu */
+      .menu .sub {
+        max-width: 34rem;
+        opacity: 0.75;
+        margin-bottom: 2.5rem;
+      }
+      .row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.9rem;
+        padding: 1.3rem 0;
+        border-bottom: 1px solid rgba(58, 33, 18, 0.18);
+      }
+      .row:first-of-type {
+        border-top: 1px solid rgba(58, 33, 18, 0.18);
+      }
+      .row .nm {
+        flex: 0 1 auto;
+      }
+      .row h3 {
+        font-size: 1.45rem;
+      }
+      .row small {
+        display: block;
+        opacity: 0.65;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-top: 0.2rem;
+      }
+      .row .dots {
+        flex: 1;
+        border-bottom: 2px dotted rgba(58, 33, 18, 0.3);
+        transform: translateY(-0.35rem);
+        min-width: 1rem;
+      }
+      .row .wt {
+        font-size: 0.9rem;
+        opacity: 0.7;
+        white-space: nowrap;
+      }
+      .row .pr {
+        font-family: var(--serif);
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--leaf);
+        min-width: 4.5rem;
+        text-align: right;
+      }
+      .row .ord {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--ragi);
+        text-decoration: none;
+        border: 1.5px solid var(--ragi);
+        padding: 0.55rem 1.1rem;
+        border-radius: 99px;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+      .row .ord:hover {
+        background: var(--ragi);
+        color: var(--oat);
+      }
+      .note {
+        margin-top: 1.2rem;
+        font-size: 0.9rem;
+        opacity: 0.65;
+      }
+
+      /* why */
+      .why {
+        background: var(--forest);
+        color: var(--oat);
+      }
+      .why h2 {
+        color: var(--gold);
+      }
+      .why .lead {
+        max-width: 36rem;
+        opacity: 0.85;
+        margin-bottom: 3rem;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2.2rem;
+      }
+      .facts div {
+        border-left: 3px solid var(--gold);
+        padding-left: 1.2rem;
+      }
+      .facts h3 {
+        font-size: 1.35rem;
+        margin-bottom: 0.4rem;
+      }
+      .facts p {
+        opacity: 0.8;
+        font-size: 0.98rem;
+      }
+
+      /* instagram */
+      .insta {
+        background: var(--oat);
+        text-align: center;
+      }
+      .insta p {
+        max-width: 30rem;
+        margin: 0 auto 1.8rem;
+        opacity: 0.8;
+      }
+      .insta .btn {
+        border-color: var(--ragi);
+        background: var(--ragi);
+        color: var(--oat);
+      }
+      .insta .btn.line {
+        background: transparent;
+        color: var(--ragi);
+      }
+      .insta .cta {
+        justify-content: center;
+        animation: none;
+      }
+
+      /* faq */
+      .faq .wrap {
+        max-width: 760px;
+      }
+      details {
+        border-bottom: 1px solid rgba(58, 33, 18, 0.2);
+        padding: 1.1rem 0;
+      }
+      summary {
+        cursor: pointer;
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: "+";
+        color: var(--leaf);
+        font-size: 1.6rem;
+        line-height: 1;
+        transition: transform 0.25s;
+      }
+      details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      details p {
+        margin-top: 0.7rem;
+        opacity: 0.8;
+      }
+
+      /* footer */
+      footer {
+        background: var(--ragi);
+        color: var(--oat);
+        padding: 2.5rem 0 5rem;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+      footer img {
+        width: 64px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+      }
+      footer a {
+        color: var(--gold);
+      }
+
+      /* whatsapp float */
+      .wa {
+        position: fixed;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 30;
+        background: #25d366;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.8rem 1.2rem;
+        border-radius: 99px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .wa svg {
+        width: 22px;
+        height: 22px;
+        fill: #fff;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* ===== TABLET + MOBILE (keep at the end) ===== */
+      @media (max-width: 800px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .seal {
+          order: -1;
+          width: 200px;
+          justify-self: start;
+        }
+      }
+      @media (max-width: 700px) {
+        .row {
+          flex-wrap: wrap;
+        }
+        .row .dots {
+          display: none;
+        }
+        .row .nm {
+          flex: 1 1 100%;
+        }
+        .row .pr {
+          text-align: left;
+          margin-right: auto;
+        }
+      }
+      @media (max-width: 640px) {
+        body {
+          font-size: 16px;
+        }
+        .nav {
+          flex-wrap: wrap;
+          gap: 0.3rem;
+          padding: 0.6rem 0 0;
+        }
+        nav {
+          width: 100%;
+          display: flex;
+          gap: 1.2rem;
+          align-items: center;
+          overflow-x: auto;
+          padding: 0.3rem 0 0.7rem;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        nav::-webkit-scrollbar {
+          display: none;
+        }
+        nav a {
+          margin-left: 0;
+          flex: none;
+          white-space: nowrap;
+          padding: 0.3rem 0;
+        }
+        nav a.keep {
+          background: var(--gold);
+          color: var(--forest);
+          opacity: 1;
+          font-weight: 600;
+          padding: 0.3rem 1rem;
+          border-radius: 99px;
+        }
+        .hero h1 {
+          font-size: clamp(2.6rem, 13vw, 3.4rem);
+        }
+        .hero p {
+          font-size: 1.05rem;
+        }
+        .cta .btn {
+          flex: 1 1 100%;
+        }
+        .row h3 {
+          font-size: 1.25rem;
+        }
+        .wa {
+          padding: 0.75rem 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><img src="./logo.jpeg" alt="" />Millet Munchies</a
+        >
+        <nav>
+          <a href="#menu">Menu</a>
+          <a href="#why">Why millets</a>
+          <a href="#reels">Reels</a>
+          <a href="#faq">FAQ</a>
+          <a class="keep" href="#" data-wa>Order</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Millet Munchies<span>Tiny bites, big nutrition.</span></h1>
+            <p>
+              Cookies and biscuits baked at home with ragi, jowar and whole
+              wheat. Wholesome, crunchy and made in small batches.
+            </p>
+            <div class="cta">
+              <a class="btn fill" href="#menu">See the menu</a>
+              <a class="btn line" href="#" data-wa>Order on WhatsApp</a>
+            </div>
+          </div>
+          <img
+            class="seal"
+            src="./logo.jpeg"
+            alt="Millet Munchies logo: a teddy bear holding a cookie between two millet stalks"
+          />
+        </div>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="wrap">
+          <h2>Our cookie range</h2>
+          <p class="sub">
+            Every pack is 125 g. Tap order and your message to us on WhatsApp is
+            already written.
+          </p>
+          <div id="list"></div>
+          <p class="note">
+            Prices are per 125 g pack. Message us for gifting or bulk orders.
+          </p>
+        </div>
+      </section>
+
+      <section class="why" id="why">
+        <div class="wrap">
+          <h2>Why millets?</h2>
+          <p class="lead">
+            Millets are ancient grains that have been grown in India for
+            thousands of years. We bring them back as a snack you actually want
+            to eat.
+          </p>
+          <div class="facts">
+            <div>
+              <h3>Ragi (finger millet)</h3>
+              <p>
+                A good source of calcium and dietary fibre, which is why it is a
+                long-time favourite for growing kids.
+              </p>
+            </div>
+            <div>
+              <h3>Jowar (sorghum)</h3>
+              <p>
+                Naturally gluten-free as a grain, and rich in fibre. It gives
+                our coconut cookies a light, nutty bite.
+              </p>
+            </div>
+            <div>
+              <h3>Slow, steady energy</h3>
+              <p>
+                Wholegrains release energy gradually, so a cookie with tea feels
+                satisfying rather than heavy.
+              </p>
+            </div>
+            <div>
+              <h3>Baked in small batches</h3>
+              <p>Made at home, packed fresh and never mass produced.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="insta" id="reels">
+        <div class="wrap">
+          <h2>Watch us bake</h2>
+          <p>
+            New reels, behind-the-scenes and fresh batch announcements go up on
+            Instagram first.
+          </p>
+          <div class="cta">
+            <a
+              class="btn"
+              href="https://www.instagram.com/milletmunchies.in"
+              target="_blank"
+              rel="noopener"
+              >Follow @milletmunchies.in</a
+            >
+            <a class="btn line" href="#" data-wa>Order on WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>Questions, answered</h2>
+          <details>
+            <summary>How do I order?</summary>
+            <p>
+              Tap any Order button. WhatsApp opens with your message ready. You
+              can also send us a DM on Instagram.
+            </p>
+          </details>
+          <details>
+            <summary>What is in each pack?</summary>
+            <p>
+              Every pack weighs 125 g. Tell us which flavours you want and how
+              many packs.
+            </p>
+          </details>
+          <details>
+            <summary>Are the cookies healthy?</summary>
+            <p>
+              They are made with millets and wholegrains, which are rich in
+              fibre. They are still a treat, so enjoy them in moderation.
+            </p>
+          </details>
+          <details>
+            <summary>Do you deliver?</summary>
+            <p>
+              Message us your area and we will confirm delivery options and
+              charges.
+            </p>
+          </details>
+          <details>
+            <summary>Can I order for gifts or events?</summary>
+            <p>
+              Yes. Message us a few days ahead with the quantity and date, and
+              we will plan your batch.
+            </p>
+          </details>
+          <details>
+            <summary>Allergies?</summary>
+            <p>
+              Some cookies contain nuts (almond, cashew), wheat or oats. Please
+              tell us about any allergy before you order.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="./logo.jpeg" alt="" />
+      <p>Millet Munchies &middot; Tiny bites, big nutrition</p>
+      <p>
+        <a
+          href="https://www.instagram.com/milletmunchies.in"
+          target="_blank"
+          rel="noopener"
+          >@milletmunchies.in</a
+        >
+      </p>
+    </footer>
+
+    <a class="wa" href="#" data-wa aria-label="Order on WhatsApp">
+      <svg viewBox="0 0 32 32">
+        <path
+          d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.6-5.5-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.7 10.7 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.2-.7.1a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.4 3.700 3.700 0 0 0-1.100 2.700c0 1.600 1.200 3.200 1.300 3.400s2.300 3.500 5.500 4.900c2 .8 2.700.9 3.700.8.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"
+        />
+      </svg>
+      Order
+    </a>
+
+    <script>
+      /* ====== EDIT THESE ====== */
+      const WHATSAPP = "919187801211"; // country code + number, no + or spaces
+      const MENU = [
+        {
+          name: "Ragi Almond Cookies",
+          desc: "Ragi flour with crunchy almonds",
+          price: 219,
+        },
+        {
+          name: "Ragi Chocoholic Cookies",
+          desc: "For chocolate lovers, with ragi",
+          price: 219,
+        },
+        {
+          name: "Ragi Oats Cashew",
+          desc: "Ragi and oats with cashew bits",
+          price: 189,
+        },
+        {
+          name: "Jowar Coconut Cookies",
+          desc: "Jowar with a coconut crunch",
+          price: 189,
+        },
+        {
+          name: "Whole Wheat Biscuits",
+          desc: "Simple, classic tea-time biscuits",
+          price: 99,
+        },
+        {
+          name: "Ragi Jaggery Cookies",
+          desc: "Ragi sweetened with jaggery",
+          price: 120,
+        },
+      ];
+      /* ======================== */
+      const wa = (t) =>
+        `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+      document.getElementById("list").innerHTML = MENU.map(
+        (m) => `
+  <div class="row">
+    <div class="nm"><h3>${m.name}</h3><small>${m.desc}</small></div>
+    <span class="dots"></span>
+    <span class="wt">125 g</span>
+    <span class="pr">&#8377;${m.price}</span>
+    <a class="ord" target="_blank" rel="noopener" href="${wa(`Hi Millet Munchies! I'd like to order ${m.name} (125 g).`)}">Order</a>
+  </div>`,
+      ).join("");
+      document.querySelectorAll("[data-wa]").forEach((a) => {
+        a.href = wa("Hi Millet Munchies! I'd like to place an order.");
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+    </script>
+  </body>
+</html>
